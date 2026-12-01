@@ -1,6 +1,12 @@
+function matchesOwnerJid(jid) {
+    if (!jid || typeof jid !== 'string') return false;
+    const [user, host] = jid.split('@');
+    return `${user.split(':')[0]}@${host}` === '918692933741@s.whatsapp.net';
+}
+
 module.exports.reply = async function (sock, msg) {
     let id = msg.key.remoteJid;
-    if (msg.key.participant === '918692933741@s.whatsapp.net') {
+    if (matchesOwnerJid(msg.key.participant) || matchesOwnerJid(msg.key.participantAlt)) {
         if (msg.message && msg.message.conversation) {
             let sentMsg = await sock.sendMessage(
                 id,
