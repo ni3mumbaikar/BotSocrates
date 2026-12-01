@@ -140,7 +140,11 @@ async function connectToWhatsApp() {
             "";
 
           if (text) {
-            const senderJid = msg.key?.participant || remoteJid;
+            const rawParticipant = msg.key?.participant;
+            const senderJid =
+              rawParticipant && rawParticipant.endsWith("@lid") && msg.key?.participantAlt
+                ? msg.key.participantAlt
+                : rawParticipant || remoteJid;
             const senderName = msg.pushName || "";
             const timestamp = msg.messageTimestamp
               ? Number(msg.messageTimestamp) * 1000
